@@ -12,21 +12,43 @@ class RequirementInfo(object):
     def __init__(self, value_str, indirect=False):
         """ parse the input into fields name, version...
         """
-        ref = PackageReference.loads(value_str)
-        self.package = ref
-        self.full_name = ref.conan.name
-        self.full_version = ref.conan.version
-        self.full_user = ref.conan.user
-        self.full_channel = ref.conan.channel
-        self.full_package_id = ref.package_id
-
-        # sha values
-        if indirect:
-            self.name = self.version = None
+        self.package = value_str
+        self.indirect = indirect
+    
+        # Parse the value_str into components
+        # Expected format: name/version@user/channel or name/version@user/channel:package_id
+        parts = value_str.split(':')
+        if len(parts) == 2:
+            main_part, self.package_id = parts
         else:
-            self.name = self.full_name
-            self.version = self.full_version.stable()
-        self.user = self.channel = self.package_id = None
+            main_part = value_str
+            self.package_id = None
+    
+        # Split main part by '@' to separate name/version from user/channel
+        at_parts = main_part.split('@')
+        if len(at_parts) == 2:
+            name_version, user_channel = at_parts
+        
+            # Split user/channel
+            user_channel_parts = user_channel.split('/')
+            if len(user_channel_parts) == 2:
+                self.user, self.channel = user_channel_parts
+            else:
+                self.user = user_channel
+                self.channel = None
+        else:
+            name_version = main_part
+            self.user = None
+            self.channel = None
+    
+        # Split name/version
+        name_version_parts = name_version.split('/')
+        if len(name_version_parts) >= 2:
+            self.name = name_version_parts[0]
+            self.version = name_version_parts[1]
+        else:
+            self.name = name_version
+            self.version = None
 
     def dumps(self):
         return "/".join([n for n in [self.name, self.version, self.user, self.channel,
