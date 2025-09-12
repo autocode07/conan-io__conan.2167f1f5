@@ -8,8 +8,8 @@ def bad_value_msg(name, value, value_range):
     if "settings" in name:
         tip = "\nCheck your settings ~/.conan/settings.yml or read the docs FAQ"
 
-    return ("'%s' is not a valid '%s' value.\nPossible values are %s%s"
-            % (value, name, value_range, tip))
+    return ((value, name, value_range, tip)
+            % "'%s' is not a valid '%s' value.\nPossible values are %s%s")
 
 
 def undefined_field(name, field, fields=None, value=None):

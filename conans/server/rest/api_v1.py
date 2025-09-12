@@ -34,19 +34,18 @@ class ApiV1(Bottle):
             FileUploadDownloadController("/files").attach_to(self)
 
     def install_plugins(self):
-        # Very first of all, check SSL or die
+        """TODO: Implement this function"""
+        # Install SSL blocker if SSL is enabled
         if self.ssl_enabled:
             self.install(NonSSLBlocker())
-
-        # Check client version
-        self.install(VersionCheckerPlugin(self.server_version,
-                                          self.min_client_compatible_version))
-
-        # Second, check Http Basic Auth
-        self.install(HttpBasicAuthentication())
-
-        # Map exceptions to http return codes
-        self.install(ReturnHandlerPlugin(EXCEPTION_CODE_MAPPING))
-
-        # Handle jwt auth
-        self.install(JWTAuthentication(self.credentials_manager))
+    
+        # Install version checker
+        self.install(VersionCheckerPlugin(self.server_version, self.min_client_compatible_version))
+    
+        # Install authentication plugins
+        if self.credentials_manager:
+            self.install(HttpBasicAuthentication(self.credentials_manager))
+            self.install(JWTAuthentication(self.credentials_manager))
+    
+        # Install return handler (should be last to handle responses)
+        self.install(ReturnHandlerPlugin())

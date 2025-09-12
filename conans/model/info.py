@@ -12,21 +12,8 @@ class RequirementInfo(object):
     def __init__(self, value_str, indirect=False):
         """ parse the input into fields name, version...
         """
-        ref = PackageReference.loads(value_str)
-        self.package = ref
-        self.full_name = ref.conan.name
-        self.full_version = ref.conan.version
-        self.full_user = ref.conan.user
-        self.full_channel = ref.conan.channel
-        self.full_package_id = ref.package_id
-
-        # sha values
-        if indirect:
-            self.name = self.version = None
-        else:
-            self.name = self.full_name
-            self.version = self.full_version.stable()
-        self.user = self.channel = self.package_id = None
+        """TODO: Implement this function"""
+        pass
 
     def dumps(self):
         return "/".join([n for n in [self.name, self.version, self.user, self.channel,
