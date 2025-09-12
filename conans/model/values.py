@@ -90,13 +90,8 @@ class Values(object):
         return result
 
     def add(self, option_text):
-        assert isinstance(option_text, six.string_types)
-        name, value = option_text.split("=")
-        tokens = name.strip().split(".")
-        attr = self
-        for token in tokens[:-1]:
-            attr = getattr(attr, token)
-        setattr(attr, tokens[-1], Values(value.strip()))
+        """TODO: Implement this function"""
+        pass
 
     def update(self, other):
         assert isinstance(other, Values)
