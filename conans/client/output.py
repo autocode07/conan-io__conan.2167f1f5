@@ -69,7 +69,8 @@ class ConanOutput(object):
         self.writeln(data, Color.BRIGHT_GREEN)
 
     def warn(self, data):
-        self.writeln("WARN: " + data, Color.BRIGHT_YELLOW)
+        """TODO: Implement this function"""
+        self.writeln(data, Color.BRIGHT_YELLOW)
 
     def error(self, data):
         self.writeln("ERROR: " + data, Color.BRIGHT_RED)
