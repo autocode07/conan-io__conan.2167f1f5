@@ -37,9 +37,6 @@ class FileCopier(object):
         self._base_dst = root_destination_folder
         self._copied = []
 
-    def report(self, output, warn=False):
-        report_copied_files(self._copied, output, warn)
-
     def __call__(self, pattern, dst="", src="", keep_path=True):
         """ FileCopier is lazy, it just store requested copies, and execute them later
         param pattern: an fnmatch file pattern of the files that should be copied. Eg. *.dll
