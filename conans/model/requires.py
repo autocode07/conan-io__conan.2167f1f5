@@ -50,12 +50,7 @@ class Requirements(OrderedDict):
                 override = private = dev = False
                 ref = v[0]
                 for elem in v[1:]:
-                    if elem == "override":
-                        override = True
-                    elif elem == "private":
-                        private = True
-                    else:
-                        raise ConanException("Unknown requirement config %s" % elem)
+                    pass
                 self.add(ref, private=private, override=override, dev=dev)
             else:
                 self.add(v)
