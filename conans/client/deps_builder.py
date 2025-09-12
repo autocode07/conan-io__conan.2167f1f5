@@ -217,19 +217,25 @@ class DepsGraph(object):
         current_level = []
         result = [current_level]
         opened = self.nodes.copy()
+        processed = set()
+    
         while opened:
             current = opened.copy()
-            for o in opened:
-                o_neighs = self._neighbors[o]
-                if not any(n in opened for n in o_neighs):
-                    current_level.append(o)
-                    current.discard(o)
+            for node in opened:
+                node_neighbors = self._neighbors[node]
+                # If all dependencies of this node have been processed, add it to current level
+                if all(neighbor in processed for neighbor in node_neighbors):
+                    current_level.append(node)
+                    current.discard(node)
+                    processed.add(node)
+        
             current_level.sort()
-            # now initialize new level
+            # Initialize new level
             opened = current
             if opened:
                 current_level = []
                 result.append(current_level)
+    
         return result
 
     def _inverse_levels(self):
@@ -327,17 +333,17 @@ class DepsBuilder(object):
                          might be None for user conanfile.py or .txt
         """
         dep_graph = DepsGraph()
-        # compute the conanfile entry point for this dependency graph
         root_node = Node(conan_ref, conanfile)
         dep_graph.add_node(root_node)
-        public_deps = {}  # {name: Node} dict with public nodes, so they are not added again
-        # enter recursive computation
-        t1 = time.time()
-        self._load_deps(root_node, Requirements(), dep_graph, public_deps, conan_ref, None)
-        logger.debug("Deps-builder: Time to load deps %s" % (time.time() - t1))
-        t1 = time.time()
-        dep_graph.propagate_info()
-        logger.debug("Deps-builder: Propagate info %s" % (time.time() - t1))
+    
+        # Initialize empty requirements and options for the root
+        down_reqs = Requirements()
+        down_options = {}
+        public_deps = {}
+    
+        # Start recursive loading of dependencies
+        self._load_deps(root_node, down_reqs, dep_graph, public_deps, None, down_options)
+    
         return dep_graph
 
     def _load_deps(self, node, down_reqs, dep_graph, public_deps, down_ref, down_options):
