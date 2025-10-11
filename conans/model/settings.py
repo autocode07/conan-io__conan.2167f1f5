@@ -51,3 +51,12 @@ class Settings(ConfigDict):
 
         # remove settings not defined in the constraint
         self.remove(fields_to_remove)
+
+    def __delattr__(self, field):
+        del self._data[field]
+
+    def __setattr__(self, field, value):
+        if field[0] == "_" or field.startswith("values"):
+            return super(Settings, self).__setattr__(field, value)
+
+        self._check_field(field)
