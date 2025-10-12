@@ -25,20 +25,11 @@ def undefined_value(name):
 
 class ConfigItem(object):
     def __init__(self, definition, name, cls):
+        """TODO: Implement this function"""
+        self._definition = definition
         self._name = name
-        self._value = None
         self._cls = cls
-        self._definition = {}
-        if isinstance(definition, dict):
-            # recursive
-            for k, v in definition.items():
-                k = str(k)
-                self._definition[k] = cls(v, name, k)
-        elif definition == "ANY":
-            self._definition = "ANY"
-        else:
-            # list or tuple of possible values
-            self._definition = sorted([str(v) for v in definition])
+        self._value = None
 
     def copy(self):
         """ deepcopy, recursive
