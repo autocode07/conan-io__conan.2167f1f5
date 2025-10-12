@@ -35,10 +35,10 @@ class ConfigItem(object):
                 k = str(k)
                 self._definition[k] = cls(v, name, k)
         elif definition == "ANY":
-            self._definition = "ANY"
-        else:
             # list or tuple of possible values
             self._definition = sorted([str(v) for v in definition])
+        else:
+            self._definition = "ANY"
 
     def copy(self):
         """ deepcopy, recursive
