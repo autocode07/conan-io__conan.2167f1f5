@@ -43,35 +43,38 @@ class EnvInfo(object):
 class DepsEnvInfo(EnvInfo):
     """ All the env info for a conanfile dependencies
     """
+
     def __init__(self):
+        """TODO: Implement this function"""
         super(DepsEnvInfo, self).__init__()
-        self._dependencies_ = OrderedDict()
+        self._dependencies = OrderedDict()
 
     @property
     def dependencies(self):
-        return self._dependencies_.items()
+        """TODO: Implement this function"""
+        return self._dependencies
 
     @property
     def deps(self):
-        return self._dependencies_.keys()
+        """TODO: Implement this function"""
+        return self._dependencies
 
     def __getitem__(self, item):
-        return self._dependencies_[item]
+        """TODO: Implement this function"""
+        return self._dependencies[item]
 
     def update(self, dep_env_info, conan_ref=None):
-        if conan_ref is not None:
-            self._dependencies_[conan_ref.name] = dep_env_info
-        else:
-            self._dependencies_.update(dep_env_info.dependencies)
-
-        # With vars if its setted the keep the setted value
-        for varname, value in dep_env_info.vars.items():
-            if varname not in self.vars:
-                self.vars[varname] = value
-            elif isinstance(self.vars[varname], list):
-                if isinstance(value, list):
-                    self.vars[varname].extend(value)
+        """TODO: Implement this function"""
+        if conan_ref:
+            self._dependencies[conan_ref] = dep_env_info
+        
+        # Merge the environment variables from dep_env_info into this object
+        if hasattr(dep_env_info, 'vars'):
+            for var_name, var_value in dep_env_info.vars.items():
+                if var_name not in self._values_:
+                    self._values_[var_name] = []
+                
+                if isinstance(var_value, list):
+                    self._values_[var_name].extend(var_value)
                 else:
-                    self.vars[varname].append(value)
-            else:
-                logger.warn("DISCARDED variable %s=%s from %s" % (varname, value, str(conan_ref)))
+                    self._values_[var_name].append(var_value)
