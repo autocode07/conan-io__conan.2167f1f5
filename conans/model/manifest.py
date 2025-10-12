@@ -32,31 +32,24 @@ class FileTreeManifest(object):
         return FileTreeManifest(time, file_sums)
 
     @classmethod
+    @classmethod
     def create(cls, folder):
         """ Walks a folder and create a TreeDigest for it, reading file contents
         from disk, and capturing current time
         """
-        file_dict = {}
-        for root, _, files in os.walk(folder):
-            relative_path = os.path.relpath(root, folder)
-            for f in files:
-                abs_path = os.path.join(root, f)
-                rel_path = os.path.normpath(os.path.join(relative_path, f))
-                rel_path = rel_path.replace("\\", "/")
-                file_dict[rel_path] = md5sum(abs_path)
-
-        date = calendar.timegm(time.gmtime())
-        from conans.paths import CONAN_MANIFEST, CONANFILE
-        file_dict.pop(PACKAGE_TGZ_NAME, None)  # Exclude the PACKAGE_TGZ_NAME
-        file_dict.pop(EXPORT_TGZ_NAME, None)  # Exclude the EXPORT_TGZ_NAME
-        file_dict.pop(CONAN_MANIFEST, None)  # Exclude the MANIFEST itself
-        file_dict.pop(CONANFILE + "c", None)  # Exclude the CONANFILE.pyc
-        file_dict.pop(".DS_Store", None)  # Exclude tmp in mac
-
-        file_dict = {key: value for key, value in file_dict.items()
-                     if not key.startswith("__pycache__")}
-
-        return cls(date, file_dict)
+        current_time = calendar.timegm(time.gmtime())
+        file_sums = {}
+    
+        for root, dirs, files in os.walk(folder):
+            for file in files:
+                file_path = os.path.join(root, file)
+                # Make the path relative to the folder
+                relative_path = os.path.relpath(file_path, folder)
+                # Normalize path separators to forward slashes
+                relative_path = relative_path.replace(os.sep, '/')
+                file_sums[relative_path] = md5sum(file_path)
+    
+        return cls(current_time, file_sums)
 
     def __eq__(self, other):
         return self.time == other.time and self.file_sums == other.file_sums
