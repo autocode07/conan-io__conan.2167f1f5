@@ -62,14 +62,8 @@ class ConanOutput(object):
             self._stream.write(data)
         self._stream.flush()
 
-    def info(self, data):
-        self.writeln(data, Color.BRIGHT_CYAN)
-
     def success(self, data):
         self.writeln(data, Color.BRIGHT_GREEN)
-
-    def warn(self, data):
-        self.writeln("WARN: " + data, Color.BRIGHT_YELLOW)
 
     def error(self, data):
         self.writeln("ERROR: " + data, Color.BRIGHT_RED)
