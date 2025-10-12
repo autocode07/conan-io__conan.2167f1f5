@@ -305,40 +305,6 @@ class DepsGraph(object):
 class DepsBuilder(object):
     """ Responsible for computing the dependencies graph DepsGraph
     """
-    def __init__(self, retriever, output, loader):
-        """ param retriever: something that implements retrieve_conanfile for installed conans
-        param loader: helper ConanLoader to be able to load user space conanfile
-        """
-        self._retriever = retriever
-        self._output = output
-        self._loader = loader
-
-    def get_graph_updates_info(self, deps_graph):
-        """
-        returns a dict of conan_reference: 1 if there is an update,
-        0 if don't and -1 if local is newer
-        """
-        return {conan_reference: self._retriever.update_available(conan_reference)
-                for conan_reference, _ in deps_graph.nodes}
-
-    def load(self, conan_ref, conanfile):
-        """ compute the dependencies graph for:
-        param conan_ref: ConanFileReference for installed conanfile or path to user one
-                         might be None for user conanfile.py or .txt
-        """
-        dep_graph = DepsGraph()
-        # compute the conanfile entry point for this dependency graph
-        root_node = Node(conan_ref, conanfile)
-        dep_graph.add_node(root_node)
-        public_deps = {}  # {name: Node} dict with public nodes, so they are not added again
-        # enter recursive computation
-        t1 = time.time()
-        self._load_deps(root_node, Requirements(), dep_graph, public_deps, conan_ref, None)
-        logger.debug("Deps-builder: Time to load deps %s" % (time.time() - t1))
-        t1 = time.time()
-        dep_graph.propagate_info()
-        logger.debug("Deps-builder: Propagate info %s" % (time.time() - t1))
-        return dep_graph
 
     def _load_deps(self, node, down_reqs, dep_graph, public_deps, down_ref, down_options):
         """ loads a Conan object from the given file
@@ -379,6 +345,21 @@ class DepsBuilder(object):
                 # RECURSION!
                 self._load_deps(previous_node, new_reqs, dep_graph, public_deps, conanref,
                                 new_options.copy())
+
+    def get_graph_updates_info(self, deps_graph):
+        """
+        returns a dict of conan_reference: 1 if there is an update,
+        0 if don't and -1 if local is newer
+        """
+        return {conan_reference: self._retriever.update_available(conan_reference)
+                for conan_reference, _ in deps_graph.nodes}
+    def __init__(self, retriever, output, loader):
+        """ param retriever: something that implements retrieve_conanfile for installed conans
+        param loader: helper ConanLoader to be able to load user space conanfile
+        """
+        self._retriever = retriever
+        self._output = output
+        self._loader = loader
 
     def _config_node(self, conanfile, conanref, down_reqs, down_ref, down_options):
         """ update settings and option in the current ConanFile, computing actual
@@ -429,3 +410,22 @@ class DepsBuilder(object):
             return new_node
         else:
             self._output.error("Could not retrieve %s" % requirement.conan_reference)
+
+    def load(self, conan_ref, conanfile):
+        """ compute the dependencies graph for:
+        param conan_ref: ConanFileReference for installed conanfile or path to user one
+                         might be None for user conanfile.py or .txt
+        """
+        dep_graph = DepsGraph()
+        # compute the conanfile entry point for this dependency graph
+        root_node = Node(conan_ref, conanfile)
+        dep_graph.add_node(root_node)
+        public_deps = {}  # {name: Node} dict with public nodes, so they are not added again
+        # enter recursive computation
+        t1 = time.time()
+        self._load_deps(root_node, Requirements(), dep_graph, public_deps, conan_ref, None)
+        logger.debug("Deps-builder: Time to load deps %s" % (time.time() - t1))
+        t1 = time.time()
+        dep_graph.propagate_info()
+        logger.debug("Deps-builder: Propagate info %s" % (time.time() - t1))
+        return dep_graph
