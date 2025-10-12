@@ -15,9 +15,6 @@ class RemoteRegistry(object):
     """ conan_ref: remote
     remote is (name, url)
     """
-    def __init__(self, filename, output):
-        self._filename = filename
-        self._output = output
 
     def _parse(self, contents):
         remotes = OrderedDict()
@@ -39,13 +36,6 @@ class RemoteRegistry(object):
                 refs[ref] = remote
         return remotes, refs
 
-    def _to_string(self, remotes, refs):
-        lines = ["%s %s" % (ref, remote) for ref, remote in remotes.items()]
-        lines.append("")
-        lines.extend(["%s %s" % (ref, remote) for ref, remote in sorted(refs.items())])
-        text = os.linesep.join(lines)
-        return text
-
     def _load(self):
         try:
             contents = load(self._filename)
@@ -55,9 +45,6 @@ class RemoteRegistry(object):
             contents = default_remotes
             save(self._filename, contents)
         return self._parse(contents)
-
-    def _save(self, remotes, refs):
-        save(self._filename, self._to_string(remotes, refs))
 
     @property
     def default_remote(self):
