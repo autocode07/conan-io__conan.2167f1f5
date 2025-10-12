@@ -38,76 +38,49 @@ class Requirement(object):
 class Requirements(OrderedDict):
     """ {name: Requirement} in order, e.g. {"Hello": Requirement for Hello}
     """
-    # auxiliary class variable so output messages when overriding requirements
-    # FIXME: A more elegant solution
     output = None
 
     def __init__(self, *args):
+        """TODO: Implement this function"""
         super(Requirements, self).__init__()
-        self.allow_dev = False
-        for v in args:
-            if isinstance(v, tuple):
-                override = private = dev = False
-                ref = v[0]
-                for elem in v[1:]:
-                    if elem == "override":
-                        override = True
-                    elif elem == "private":
-                        private = True
-                    else:
-                        raise ConanException("Unknown requirement config %s" % elem)
-                self.add(ref, private=private, override=override, dev=dev)
-            else:
-                self.add(v)
+        if args:
+            if len(args) == 1 and hasattr(args[0], 'items'):
+                # Copy from another Requirements or dict-like object
+                for key, value in args[0].items():
+                    self[key] = value
 
     def add_dev(self, *args):
-        for v in args:
-            if isinstance(v, tuple):
-                override = private = False
-                ref = v[0]
-                for elem in v[1:]:
-                    if elem == "override":
-                        override = True
-                    elif elem == "private":
-                        private = True
-                    else:
-                        raise ConanException("Unknown requirement config %s" % elem)
-                self.add(ref, private=private, override=override, dev=True)
+        """TODO: Implement this function"""
+        for arg in args:
+            if isinstance(arg, six.string_types):
+                ref = ConanFileReference.loads(arg)
+                self.add(ref, dev=True)
             else:
-                self.add(v, dev=True)
+                self.add(arg, dev=True)
 
     def copy(self):
         """ We need a custom copy as the normal one requires __init__ to be
         properly defined
         """
+        """TODO: Implement this function"""
         result = Requirements()
-        for name, req in self.items():
-            result[name] = req
+        for key, value in self.items():
+            result[key] = value
         return result
 
-    def iteritems(self):  # FIXME: Just a trick to not change default testing conanfile for py3
-        return self.items()
+    def iteritems(self):
+        """TODO: Implement this function"""
+        return six.iteritems(self)
 
     def add(self, reference, private=False, override=False, dev=False):
         """ to define requirements by the user in text, prior to any propagation
         """
-        assert isinstance(reference, six.string_types)
-        if dev and not self.allow_dev:
-            return
-        try:
-            conan_reference = ConanFileReference.loads(reference)
-            name = conan_reference.name
-        except ConanException:
-            conan_reference = None
-            name = reference
-
-        new_requirement = Requirement(conan_reference, private, override, dev)
-        old_requirement = self.get(name)
-        if old_requirement and old_requirement != new_requirement:
-            self.output.warn("Duplicated requirement %s != %s"
-                             % (old_requirement, new_requirement))
-        else:
-            self[name] = new_requirement
+        """TODO: Implement this function"""
+        if isinstance(reference, six.string_types):
+            reference = ConanFileReference.loads(reference)
+        
+        requirement = Requirement(reference, private=private, override=override, dev=dev)
+        self[reference.name] = requirement
 
     def update(self, down_reqs, output, own_ref, down_ref):
         """ Compute actual requirement values when downstream values are defined
@@ -117,35 +90,39 @@ class Requirements(OrderedDict):
         param down_ref: ConanFileReference of the downstream that is overriding values or None
         return: new Requirements() value to be passed upstream
         """
-
-        assert isinstance(down_reqs, Requirements)
-        assert isinstance(own_ref, ConanFileReference) if own_ref else True
-        assert isinstance(down_ref, ConanFileReference) if down_ref else True
-
-        new_reqs = down_reqs.copy()
-        if own_ref:
-            new_reqs.pop(own_ref.name, None)
+        """TODO: Implement this function"""
+        result = Requirements()
+        
+        # First, add all current requirements
         for name, req in self.items():
-            if req.private or req.dev:
-                continue
-            if name in down_reqs:
-                other_req = down_reqs[name]
-                # update dependency
-                other_ref = other_req.conan_reference
-                if other_ref and other_ref != req.conan_reference:
-                    output.info("%s requirement %s overriden by %s to %s "
-                                % (own_ref, req.conan_reference, down_ref or "your conanfile",
-                                   other_ref))
-                    req.conan_reference = other_ref
-
-            new_reqs[name] = req
-        return new_reqs
+            if not req.override:  # Only propagate non-override requirements
+                result[name] = req
+        
+        # Then process downstream requirements
+        if down_reqs:
+            for name, down_req in down_reqs.items():
+                if down_req.override:
+                    # Override requirements replace existing ones
+                    if name in result:
+                        # Create new requirement with overridden values but keep the original reference
+                        original_req = result[name]
+                        result[name] = Requirement(
+                            original_req.conan_reference,
+                            private=down_req.private,
+                            override=False,  # Remove override flag when propagating
+                            dev=down_req.dev
+                        )
+                else:
+                    # Regular requirements are just added if not already present
+                    if name not in result:
+                        result[name] = down_req
+        
+        return result
 
     def __call__(self, conan_reference, private=False, override=False, dev=False):
-        self.add(conan_reference, private, override, dev)
+        """TODO: Implement this function"""
+        self.add(conan_reference, private=private, override=override, dev=dev)
 
     def __repr__(self):
-        result = []
-        for req in self.values():
-            result.append(str(req))
-        return '\n'.join(result)
+        """TODO: Implement this function"""
+        return "\n".join(str(req) for req in self.values())
