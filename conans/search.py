@@ -38,8 +38,8 @@ class DiskSearchAdapter(SearchAdapterABC):
         return list_folder_subdirs(basedir, level)
 
     def path_exists(self, path, basedir=None):
-        from conans.util.files import path_exists
-        return path_exists(path, basedir)
+        """TODO: Implement this function"""
+        pass
 
     def load(self, filepath):
         from conans.util.files import load

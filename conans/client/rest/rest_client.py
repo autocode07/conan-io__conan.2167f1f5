@@ -50,12 +50,15 @@ def _base_error(error_code):
 
 class JWTAuth(AuthBase):
     """Attaches JWT Authentication to the given Request object."""
+
     def __init__(self, token):
+        """TODO: Implement this function"""
         self.token = token
 
     def __call__(self, request):
+        """TODO: Implement this function"""
         if self.token:
-            request.headers['Authorization'] = "Bearer %s" % str(self.token)
+            request.headers['Authorization'] = 'Bearer %s' % self.token
         return request
 
 
