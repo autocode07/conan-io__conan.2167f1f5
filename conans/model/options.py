@@ -227,12 +227,6 @@ class OptionsValues(object):
             # To avoid problems with values containing ":" as URLs
             name, value = line.split("=")
             tokens = name.split(":")
-            if len(tokens) == 2:
-                package, option = tokens
-                current = result._reqs_options.setdefault(package.strip(), Values())
-            else:
-                option = tokens[0].strip()
-                current = result._options
             option = "%s=%s" % (option, value)
             current.add(option)
         return result
