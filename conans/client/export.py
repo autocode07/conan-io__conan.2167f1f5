@@ -28,7 +28,7 @@ def export_conanfile(output, paths, file_patterns, origin_folder, conan_ref, sho
         modified_recipe = False
     else:
         output.success('A new %s version was exported' % CONANFILE)
-        output.info('Folder: %s' % destination_folder)
+        output.info(destination_folder % 'Folder: %s')
         modified_recipe = True
 
     source = paths.source(conan_ref, shorten)
@@ -37,7 +37,7 @@ def export_conanfile(output, paths, file_patterns, origin_folder, conan_ref, sho
     if os.path.exists(dirty):
         output.info("Source folder is dirty, forcing removal")
         remove = True
-    elif modified_recipe and not keep_source and os.path.exists(source):
+    elif os.path.exists(source) and modified_recipe and not keep_source:
         output.info("Package recipe modified in export, forcing source folder removal")
         output.info("Use the --keep-source, -k option to skip it")
         remove = True
