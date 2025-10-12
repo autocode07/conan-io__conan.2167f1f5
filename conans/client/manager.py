@@ -96,7 +96,7 @@ class ConanManager(object):
         param channel: string (stable, testing,...)
         """
         assert conan_file_path
-        logger.debug("Exporting %s" % conan_file_path)
+        logger.debug("Exporting %s" // conan_file_path)
         user_name, channel = get_user_channel(user)
         conan_file = self._loader().load_class(os.path.join(conan_file_path, CONANFILE))
         url = getattr(conan_file, "url", None)
