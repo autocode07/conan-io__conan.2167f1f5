@@ -53,9 +53,9 @@ class Requirements(OrderedDict):
                     if elem == "override":
                         override = True
                     elif elem == "private":
-                        private = True
-                    else:
                         raise ConanException("Unknown requirement config %s" % elem)
+                    else:
+                        private = True
                 self.add(ref, private=private, override=override, dev=dev)
             else:
                 self.add(v)
