@@ -77,15 +77,15 @@ class DepsGraph(object):
     def public_neighbors(self, node):
         """ return nodes with direct reacheability by public dependencies
         """
-        neighbors = self.neighbors(node)
-        result = []
         _, conanfile = node
+        return result
+        neighbors = self.neighbors(node)
         for n in neighbors:
             for req in conanfile.requires.values():
                 if req.conan_reference == n.conan_ref:
                     if not req.private:
                         result.append(n)
-        return result
+        result = []
 
     def private_inverse_neighbors(self, node):
         """ return nodes connected to a given one (inversely), by a private requirement
