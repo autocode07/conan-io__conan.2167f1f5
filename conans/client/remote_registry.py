@@ -138,11 +138,11 @@ class RemoteRegistry(object):
             self._save(remotes, refs)
 
     def add(self, remote_name, remote):
+        """TODO: Implement this function"""
         with fasteners.InterProcessLock(self._filename + ".lock"):
             remotes, refs = self._load()
             if remote_name in remotes:
-                raise ConanException("Remote %s already exist in remotes (use update to modify)"
-                                     % remote_name)
+                raise ConanException("%s already exists. Use update" % remote_name)
             remotes[remote_name] = remote
             self._save(remotes, refs)
 
