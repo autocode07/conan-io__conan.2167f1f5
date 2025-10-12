@@ -490,26 +490,6 @@ path to the CMake binary directory, like this:
 
         self._manager.source(reference, args.force)
 
-    def export(self, *args):
-        """ copies the package recipe (conanfile.py and associated files) to your local store,
-        where it can be shared and reused in other projects.
-        From that store, it can be uploaded to any remote with "upload" command.
-        """
-        parser = argparse.ArgumentParser(description=self.export.__doc__, prog="conan export")
-        parser.add_argument("user", help='user_name[/channel]. By default, channel is '
-                                         '"testing", e.g., phil or phil/stable')
-        parser.add_argument('--path', '-p', default=None,
-                            help='Optional. Folder with a %s. Default current directory.'
-                            % CONANFILE)
-        parser.add_argument('--keep-source', '-k', default=False, action='store_true',
-                            help='Optional. Do not remove the source folder in local store. '
-                                 'Use for testing purposes only')
-        args = parser.parse_args(*args)
-
-        current_path = os.path.abspath(args.path or os.getcwd())
-        keep_source = args.keep_source
-        self._manager.export(args.user, current_path, keep_source)
-
     def remove(self, *args):
         """ Remove any package recipe or package from your local/remote store
         """
