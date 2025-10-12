@@ -12,7 +12,7 @@ from conans.util.log import logger
 from collections import defaultdict
 
 
-class Node(namedtuple("Node", "conan_ref conanfile")):
+class Node():
     """ The Node of the dependencies graph is defined by:
     ref: ConanFileReference, if it is a user space one, user=channel=none
     conanfile: the loaded conanfile object withs its values
