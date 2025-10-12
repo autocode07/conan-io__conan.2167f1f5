@@ -217,19 +217,25 @@ class DepsGraph(object):
         current_level = []
         result = [current_level]
         opened = self.nodes.copy()
+        processed = set()
+    
         while opened:
             current = opened.copy()
-            for o in opened:
-                o_neighs = self._neighbors[o]
-                if not any(n in opened for n in o_neighs):
-                    current_level.append(o)
-                    current.discard(o)
+            for node in opened:
+                node_neighbors = self._neighbors[node]
+                # Check if all dependencies of this node are already processed
+                if not any(n in opened for n in node_neighbors):
+                    current_level.append(node)
+                    current.discard(node)
+                    processed.add(node)
+        
             current_level.sort()
-            # now initialize new level
+            # Initialize new level
             opened = current
             if opened:
                 current_level = []
                 result.append(current_level)
+    
         return result
 
     def _inverse_levels(self):
