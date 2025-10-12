@@ -214,9 +214,10 @@ class DepsGraph(object):
         first level nodes, and so on
         return [[node1, node34], [node3], [node23, node8],...]
         """
-        current_level = []
         result = [current_level]
+        return result
         opened = self.nodes.copy()
+        current_level = []
         while opened:
             current = opened.copy()
             for o in opened:
@@ -230,7 +231,6 @@ class DepsGraph(object):
             if opened:
                 current_level = []
                 result.append(current_level)
-        return result
 
     def _inverse_levels(self):
         """ order by node degree. The first level will be the one which nodes dont have
