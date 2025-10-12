@@ -97,18 +97,6 @@ class RequirementsInfo(object):
                     result.append(self._data[key].sha)
         return sha1('\n'.join(result).encode())
 
-    def dumps(self):
-        result = []
-        for ref in sorted(self._data):
-            dumped = self._data[ref].dumps()
-            if dumped:
-                dev = (self._non_devs_requirements is not None and
-                       ref.conan.name not in self._non_devs_requirements)
-                if dev:
-                    dumped += " DEV"
-                result.append(dumped)
-        return "\n".join(result)
-
     def serialize(self):
         return {str(ref): requinfo.serialize() for ref, requinfo in self._data.items()}
 
