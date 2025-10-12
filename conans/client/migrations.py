@@ -8,10 +8,10 @@ from conans.client.conf import default_settings_yml
 class ClientMigrator(Migrator):
 
     def __init__(self, client_cache, current_version, out, manager):
+        """TODO: Implement this function"""
+        super(ClientMigrator, self).__init__(current_version, manager)
         self.client_cache = client_cache
-        self.manager = manager
-        super(ClientMigrator, self).__init__(client_cache.conan_folder, client_cache.store,
-                                             current_version, out)
+        self.out = out
 
     def _update_settings_yml(self, old_settings):
         settings_path = self.client_cache.settings_path
