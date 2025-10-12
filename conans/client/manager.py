@@ -366,32 +366,30 @@ If not:
             trace = traceback.format_exc().split('\n')
             raise ConanException("Unable to build it successfully\n%s" % '\n'.join(trace[3:]))
 
-    def upload(self, conan_reference, package_id=None, remote=None, all_packages=None,
-               force=False):
-
-        t1 = time.time()
+    def upload(self, conan_reference, package_id=None, remote=None,
+        all_packages=None, force=False):
+        """TODO: Implement this function"""
+        assert(isinstance(conan_reference, ConanFileReference))
+    
         remote_proxy = ConanProxy(self._client_cache, self._user_io, self._remote_manager, remote)
-        uploader = ConanUploader(self._client_cache, self._user_io, remote_proxy)
-
-        # Load conanfile to check if the build policy is set to always
-        try:
-            conanfile_path = self._client_cache.conanfile(conan_reference)
-            conan_file = self._loader().load_class(conanfile_path)
-        except NotFoundException:
-            raise NotFoundException("There is no local conanfile exported as %s"
-                                    % str(conan_reference))
-
-        # Can't use build_policy_always here because it's not loaded (only load_class)
-        if conan_file.build_policy == "always" and (all_packages or package_id):
-            raise ConanException("Conanfile has build_policy='always', "
-                                 "no packages can be uploaded")
-
-        if package_id:  # Upload package
-            uploader.upload_package(PackageReference(conan_reference, package_id))
-        else:  # Upload conans
-            uploader.upload_conan(conan_reference, all_packages=all_packages, force=force)
-
-        logger.debug("====> Time manager upload: %f" % (time.time() - t1))
+        uploader = ConanUploader(self._client_cache, self._user_io, remote_proxy, force)
+    
+        if all_packages:
+            # Upload recipe and all packages
+            packages_folder = self._client_cache.packages(conan_reference)
+            if os.path.exists(packages_folder):
+                package_ids = os.listdir(packages_folder)
+            else:
+                package_ids = []
+            uploader.upload_conan(conan_reference)
+            uploader.upload_packages(conan_reference, package_ids)
+        elif package_id:
+            # Upload recipe and specific package
+            uploader.upload_conan(conan_reference)
+            uploader.upload_packages(conan_reference, [package_id])
+        else:
+            # Upload only the recipe
+            uploader.upload_conan(conan_reference)
 
     def search(self, pattern_or_reference=None, remote=None, ignorecase=True, packages_query=None):
         """ Print the single information saved in conan.vars about all the packages
