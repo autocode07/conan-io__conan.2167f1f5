@@ -18,10 +18,10 @@ def create_options(conanfile):
             elif isinstance(default_options, list):
                 default_values = OptionsValues.from_list(default_options)
             elif isinstance(default_options, str):
-                default_values = OptionsValues.loads(default_options)
-            else:
                 raise ConanException("Please define your default_options as list or "
                                      "multiline string")
+            else:
+                default_values = OptionsValues.loads(default_options)
             options.values = default_values
         return options
     except Exception as e:
