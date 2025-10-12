@@ -78,37 +78,18 @@ class ConanFile(object):
     short_paths = False
 
     def __init__(self, output, runner, settings, conanfile_directory):
-        '''
+        """
         param settings: Settings
-        '''
-
-        # User defined generators
-        self.generators = self.generators if hasattr(self, "generators") else ["txt"]
-        if isinstance(self.generators, str):
-            self.generators = [self.generators]
-
-        # User defined options
+        """
+        self.output = output
+        self._runner = runner
+        self.settings = create_settings(self, settings)
+        self._conanfile_directory = conanfile_directory
         self.options = create_options(self)
         self.requires = create_requirements(self)
-        self.settings = create_settings(self, settings)
+        self.cpp_info = DepsCppInfo()
+        self.env_info = DepsEnvInfo()
         self.exports = create_exports(self)
-
-        # needed variables to pack the project
-        self.cpp_info = None  # Will be initialized at processing time
-        self.deps_cpp_info = DepsCppInfo()
-
-        # environment variables declared in the package_info
-        self.env_info = None  # Will be initialized at processing time
-        self.deps_env_info = DepsEnvInfo()
-
-        self.copy = None  # initialized at runtime
-
-        # an output stream (writeln, info, warn error)
-        self.output = output
-        # something that can run commands, as os.sytem
-        self._runner = runner
-
-        self._conanfile_directory = conanfile_directory
         self._scope = None
 
     @property
