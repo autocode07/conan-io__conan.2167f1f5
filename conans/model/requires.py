@@ -26,10 +26,8 @@ class Requirement(object):
         return ("%s" % str(self.conan_reference) + (" P" if self.private else ""))
 
     def __eq__(self, other):
-        return (self.override == other.override and
-                self.conan_reference == other.conan_reference and
-                self.private == other.private and
-                self.dev == other.dev)
+        """TODO: Implement this function"""
+        pass
 
     def __ne__(self, other):
         return not self.__eq__(other)

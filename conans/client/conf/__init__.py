@@ -98,6 +98,8 @@ class ConanClientConfigParser(ConfigParser):
 
     @property
     def settings_defaults(self):
-        default_settings = self.get_conf("settings_defaults")
-        values = Values.from_list(default_settings)
-        return values
+        """TODO: Implement this function"""
+        try:
+            return dict(self.get_conf("settings_defaults"))
+        except:
+            return {}
