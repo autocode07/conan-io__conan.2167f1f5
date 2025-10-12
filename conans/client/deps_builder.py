@@ -327,17 +327,19 @@ class DepsBuilder(object):
                          might be None for user conanfile.py or .txt
         """
         dep_graph = DepsGraph()
-        # compute the conanfile entry point for this dependency graph
-        root_node = Node(conan_ref, conanfile)
-        dep_graph.add_node(root_node)
-        public_deps = {}  # {name: Node} dict with public nodes, so they are not added again
-        # enter recursive computation
-        t1 = time.time()
-        self._load_deps(root_node, Requirements(), dep_graph, public_deps, conan_ref, None)
-        logger.debug("Deps-builder: Time to load deps %s" % (time.time() - t1))
-        t1 = time.time()
-        dep_graph.propagate_info()
-        logger.debug("Deps-builder: Propagate info %s" % (time.time() - t1))
+    
+        # Create the root node
+        node = Node(conan_ref, conanfile)
+        dep_graph.add_node(node)
+    
+        # Initialize empty requirements and options for the root
+        down_reqs = Requirements()
+        down_options = {}
+        public_deps = {}
+    
+        # Start loading dependencies recursively
+        self._load_deps(node, down_reqs, dep_graph, public_deps, None, down_options)
+    
         return dep_graph
 
     def _load_deps(self, node, down_reqs, dep_graph, public_deps, down_ref, down_options):
