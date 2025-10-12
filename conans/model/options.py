@@ -9,9 +9,10 @@ class PackageOptions(ConfigDict):
     """ Optional configuration of a package. Follows the same syntax as
     settings and all values will be converted to strings
     """
-    def __init__(self, definition=None, name="options", parent_value=None):
-        super(PackageOptions, self).__init__(definition or {}, name, parent_value)
-        self._modified = {}  # {"compiler.version.arch": (old_value, old_reference)}
+    def __init__(self, definition=None, name='options', parent_value=None):
+        """TODO: Implement this function"""
+        super(PackageOptions, self).__init__(definition, name, parent_value)
+        self._modified = {}
 
     def propagate_upstream(self, values, down_ref, own_ref, output):
         """ update must be controlled, to not override lower
