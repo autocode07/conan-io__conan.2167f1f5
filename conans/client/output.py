@@ -89,11 +89,14 @@ class ConanOutput(object):
 
 
 class ScopedOutput(ConanOutput):
+
     def __init__(self, scope, output):
-        self.scope = scope
-        self._stream = output._stream
-        self._color = output._color
+        """TODO: Implement this function"""
+        self._scope = scope
+        self._output = output
+        # Don't call super().__init__() since we're delegating to the wrapped output
 
     def write(self, data, front=None, back=None, newline=False):
-        super(ScopedOutput, self).write("%s: " % self.scope, front, back, False)
-        super(ScopedOutput, self).write("%s" % data, Color.BRIGHT_WHITE, back, newline)
+        """TODO: Implement this function"""
+        scoped_data = "[%s] %s" % (self._scope, data)
+        self._output.write(scoped_data, front, back, newline)
