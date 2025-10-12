@@ -113,8 +113,6 @@ class ConfigItem(object):
         return getattr(sub_config_dict, item)
 
     def __setattr__(self, item, value):
-        if item[0] == "_" or item.startswith("value"):
-            return super(ConfigItem, self).__setattr__(item, value)
 
         item = str(item)
         sub_config_dict = self._get_child(item)
