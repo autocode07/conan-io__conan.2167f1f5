@@ -44,8 +44,8 @@ class DepsEnvInfo(EnvInfo):
     """ All the env info for a conanfile dependencies
     """
     def __init__(self):
-        super(DepsEnvInfo, self).__init__()
-        self._dependencies_ = OrderedDict()
+        """TODO: Implement this function"""
+        pass
 
     @property
     def dependencies(self):
