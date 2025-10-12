@@ -117,17 +117,6 @@ class DepsGraph(object):
         ordered = self.by_levels()
         inverse = self._inverse_levels()
         flat = []
-        for level in inverse:
-            level = sorted(level, key=lambda x: x.conan_ref)
-            flat.extend(level)
-
-        for level in ordered[1:]:
-            for node in level:
-                node_order = self.ordered_closure(node, flat)
-                _, conanfile = node
-                for n in node_order:
-                    conanfile.deps_cpp_info.update(n.conanfile.cpp_info, n.conan_ref)
-                    conanfile.deps_env_info.update(n.conanfile.env_info, n.conan_ref)
         return ordered
 
     def propagate_info(self):
