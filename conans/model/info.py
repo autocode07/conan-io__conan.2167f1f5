@@ -12,21 +12,31 @@ class RequirementInfo(object):
     def __init__(self, value_str, indirect=False):
         """ parse the input into fields name, version...
         """
-        ref = PackageReference.loads(value_str)
-        self.package = ref
-        self.full_name = ref.conan.name
-        self.full_version = ref.conan.version
-        self.full_user = ref.conan.user
-        self.full_channel = ref.conan.channel
-        self.full_package_id = ref.package_id
-
-        # sha values
-        if indirect:
-            self.name = self.version = None
-        else:
-            self.name = self.full_name
-            self.version = self.full_version.stable()
-        self.user = self.channel = self.package_id = None
+        self.package = value_str
+        self.indirect = indirect
+    
+        # Parse the value_str to extract components
+        # Expected format: name/version/user/channel/package_id
+        parts = value_str.split("/") if value_str else []
+    
+        # Initialize all fields to None first
+        self.name = None
+        self.version = None
+        self.user = None
+        self.channel = None
+        self.package_id = None
+    
+        # Assign parts based on what's available
+        if len(parts) >= 1 and parts[0]:
+            self.name = parts[0]
+        if len(parts) >= 2 and parts[1]:
+            self.version = parts[1]
+        if len(parts) >= 3 and parts[2]:
+            self.user = parts[2]
+        if len(parts) >= 4 and parts[3]:
+            self.channel = parts[3]
+        if len(parts) >= 5 and parts[4]:
+            self.package_id = parts[4]
 
     def dumps(self):
         return "/".join([n for n in [self.name, self.version, self.user, self.channel,
