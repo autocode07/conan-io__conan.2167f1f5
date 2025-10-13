@@ -217,6 +217,8 @@ class DepsGraph(object):
         current_level = []
         result = [current_level]
         opened = self.nodes.copy()
+        processed = set()
+    
         while opened:
             current = opened.copy()
             for o in opened:
@@ -224,12 +226,14 @@ class DepsGraph(object):
                 if not any(n in opened for n in o_neighs):
                     current_level.append(o)
                     current.discard(o)
+                    processed.add(o)
             current_level.sort()
             # now initialize new level
             opened = current
             if opened:
                 current_level = []
                 result.append(current_level)
+    
         return result
 
     def _inverse_levels(self):
