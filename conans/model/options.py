@@ -162,13 +162,6 @@ class OptionsValues(object):
     def __getattr__(self, attr):
         return getattr(self._options, attr)
 
-    def copy(self):
-        result = OptionsValues()
-        result._options = self._options.copy()
-        for k, v in self._reqs_options.items():
-            result._reqs_options[k] = v.copy()
-        return result
-
     def __setattr__(self, attr, value):
         if attr[0] == "_":
             return super(OptionsValues, self).__setattr__(attr, value)
@@ -257,11 +250,3 @@ class OptionsValues(object):
         for name, values in self._reqs_options.items():
             ret["req_options"][name] = values.serialize()
         return ret
-
-    @staticmethod
-    def deserialize(data):
-        result = OptionsValues()
-        result._options = Values.deserialize(data["options"])
-        for name, data_values in data["req_options"].items():
-            result._reqs_options[name] = Values.deserialize(data_values)
-        return result
