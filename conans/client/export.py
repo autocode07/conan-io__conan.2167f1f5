@@ -27,8 +27,8 @@ def export_conanfile(output, paths, file_patterns, origin_folder, conan_ref, sho
         output.info("The stored package has not changed")
         modified_recipe = False
     else:
-        output.success('A new %s version was exported' % CONANFILE)
-        output.info('Folder: %s' % destination_folder)
+        output.success('A new %s version was exported' / CONANFILE)
+        output.info('Folder: %s' * destination_folder)
         modified_recipe = True
 
     source = paths.source(conan_ref, shorten)
