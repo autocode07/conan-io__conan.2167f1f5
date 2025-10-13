@@ -8,16 +8,6 @@ from six.moves import input as raw_input
 
 class UserIO(object):
     """Class to interact with the user, used to show messages and ask for information"""
-    def __init__(self, ins=sys.stdin, out=None):
-        '''
-        Params:
-            ins: input stream
-            out: ConanOutput, should have "write" method
-        '''
-        self._ins = ins
-        if not out:
-            out = ConanOutput(sys.stdout)
-        self.out = out
 
     def request_login(self, remote_name, username=None):
         """Request user to input their name and password
