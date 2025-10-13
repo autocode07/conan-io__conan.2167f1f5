@@ -286,19 +286,6 @@ class DepsGraph(object):
         open_nodes = set([root])
         result = set()
         expanded = set()
-        while open_nodes:
-            new_open_nodes = set()
-            for node in open_nodes:
-                neighbors = self.neighbors(node)
-                requires = node.conanfile.requires
-                for n in neighbors:
-                    requirement = requires[n.conan_ref.name]
-                    if not requirement.dev and n not in expanded:
-                        result.add(n.conan_ref.name)
-                        new_open_nodes.add(n)
-                        expanded.add(n)
-
-            open_nodes = new_open_nodes
         return result
 
 
