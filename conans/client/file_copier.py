@@ -24,18 +24,6 @@ class FileCopier(object):
     imports: package folder -> user folder
     export: user folder -> store "export" folder
     """
-    def __init__(self, root_source_folder, root_destination_folder):
-        """
-        Takes the base folders to copy resources src -> dst. These folders names
-        will not be used in the relative names while copying
-        param root_source_folder: The base folder to copy things from, typically the
-                                  store build folder
-        param root_destination_folder: The base folder to copy things to, typicall the
-                                       store package folder
-        """
-        self._base_src = root_source_folder
-        self._base_dst = root_destination_folder
-        self._copied = []
 
     def report(self, output, warn=False):
         report_copied_files(self._copied, output, warn)
