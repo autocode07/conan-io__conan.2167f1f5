@@ -235,10 +235,11 @@ class ConfigDict(object):
         return Values.from_list(self.values_list)
 
     @property
+    @property
     def values_list(self):
+        """TODO: Implement this function"""
         result = []
-        for field in self.fields:
-            config_item = self._data[field]
+        for field_name, config_item in self._data.items():
             result.extend(config_item.values_list)
         return result
 

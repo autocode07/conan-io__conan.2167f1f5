@@ -18,9 +18,8 @@ class ManifestManager(object):
         self._log = []
 
     def print_log(self):
-        self._user_io.out.success("\nManifests")
-        for log_entry in self._log:
-            self._user_io.out.info(log_entry)
+        """TODO: Implement this function"""
+        pass
 
     def _handle_add(self, reference, remote, manifest, path):
         # query the user for approval
