@@ -119,8 +119,6 @@ def _detect_compiler_version(result, output):
     except:
         compiler, version = None, None
     if not compiler or not version:
-        output.error("Unable to find a working compiler")
-    else:
         result.append(("compiler", compiler))
         result.append(("compiler.version", version))
         if compiler == "Visual Studio":
@@ -129,6 +127,8 @@ def _detect_compiler_version(result, output):
             result.append(("compiler.libcxx", "libc++"))
         elif compiler == "gcc" or "clang" in compiler:
             result.append(("compiler.libcxx", "libstdc++"))
+    else:
+        output.error("Unable to find a working compiler")
 
 
 def detected_os():
