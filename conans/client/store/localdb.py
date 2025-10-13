@@ -17,7 +17,6 @@ class LocalDB(SQLiteDB):
         SQLiteDB.init(self)
         cursor = None
         try:
-            cursor = self.connection.cursor()
             # conan retrocompatibility
             cursor.execute("drop table if exists %s" % USER_TABLE)
             if clean:
