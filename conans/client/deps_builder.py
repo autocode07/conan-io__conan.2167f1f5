@@ -20,6 +20,12 @@ class Node(namedtuple("Node", "conan_ref conanfile")):
     def __repr__(self):
         return "%s => %s" % (repr(self.conan_ref), repr(self.conanfile)[:100].replace("\n", " "))
 
+    def __lt__(self, other):
+        return self.__cmp__(other) == -1
+
+    def __le__(self, other):
+        return self.__cmp__(other) in [0, -1]
+
     def __cmp__(self, other):
         if other is None:
             return -1
@@ -37,12 +43,6 @@ class Node(namedtuple("Node", "conan_ref conanfile")):
 
     def __gt__(self, other):
         return self.__cmp__(other) == 1
-
-    def __lt__(self, other):
-        return self.__cmp__(other) == -1
-
-    def __le__(self, other):
-        return self.__cmp__(other) in [0, -1]
 
     def __ge__(self, other):
         return self.__cmp__(other) in [0, 1]
