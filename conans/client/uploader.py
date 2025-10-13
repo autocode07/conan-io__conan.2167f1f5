@@ -39,14 +39,19 @@ class ConanUploader(object):
         logger.debug("====> Time uploader upload_package: %f" % (time.time() - t1))
 
     def _check_package_date(self, conan_ref):
+        """TODO: Implement this function"""
         try:
-            remote_conan_digest = self._remote_proxy.get_conan_digest(conan_ref)
+            remote_info = self._remote_proxy.get_conan_info(conan_ref)
+            if remote_info:
+                export_path = self._paths.export(conan_ref)
+                conanfile_path = os.path.join(export_path, "conanfile.py")
+            
+                if os.path.exists(conanfile_path):
+                    local_time = os.path.getmtime(conanfile_path)
+                    remote_time = remote_info.get('time', 0)
+                
+                    if local_time < remote_time:
+                        raise ConanException("Local package is older than remote. Use --force to override")
         except NotFoundException:
-            return  # First upload
-
-        local_digest = self._paths.load_manifest(conan_ref)
-
-        if remote_conan_digest.time > local_digest.time:
-            raise ConanException("Remote conans is newer than local conans: "
-                                 "\n Remote date: %s\n Local date: %s" %
-                                 (remote_conan_digest.time, local_digest.time))
+            # Remote package doesn't exist, so we can upload
+            pass
